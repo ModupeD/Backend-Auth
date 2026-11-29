@@ -9,6 +9,7 @@ import { env } from '../config/env.js';
     password: env.db.password,
     database: env.db.database,
     connectionLimit: 10,
+    allowPublicKeyRetrieval:true,
 });
 
 export const prisma = new PrismaClient({adapter});

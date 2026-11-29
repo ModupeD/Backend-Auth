@@ -122,10 +122,8 @@ app.delete('/api/users/:email', async (req, res) =>{
 
 app.patch('/api/users/:email', async (req, res) =>{
     const { email } = req.params;
-    const { password, role } = req.body;
-    const hashedPassword = password ? await bcrypt.hash(password, 10) : undefined;
-// need to add hashed password
-    const user = await prisma.users.update({where:{email: email.trim().toLowerCase()}, data:{password:password, role:role}})
+    const { name, role } = req.body;
+    const user = await prisma.users.update({where:{email: email.trim().toLowerCase()}, data:{ name:name, role:role}})
     
     res.status(200).json({ message:"user updated" });
 })
